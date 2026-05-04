@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Nova Proposta | PropostaFlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <aside class="sidebar" aria-label="Navegação principal">
+    <div class="brand">
+      <div class="brand-info">
+        <strong>PropostaFlow</strong>
+        <span>Plano Profissional</span>
+      </div>
+      <button class="mobile-menu-toggle" type="button" aria-label="Abrir menu" aria-controls="mobileNavigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <nav class="side-menu" id="mobileNavigation">
+      <a class="side-link" href="#">
+        <i data-lucide="layout-dashboard"></i>
+        <span>Painel</span>
+      </a>
+      <a class="side-link active" href="#">
+        <i data-lucide="file-text"></i>
+        <span>Propostas</span>
+      </a>
+      <a class="side-link" href="#">
+        <i data-lucide="workflow"></i>
+        <span>Clientes</span>
+      </a>
+      <a class="side-link" href="#">
+        <i data-lucide="chart-no-axes-combined"></i>
+        <span>Relatórios</span>
+      </a>
+      <a class="side-link" href="#">
+        <i data-lucide="settings"></i>
+        <span>Configurações</span>
+      </a>
+    </nav>
+
+    <div class="user-slot">
+      <div class="user-avatar">RV</div>
+      <div class="user-meta">
+        <span class="user-name">Remany Verneques</span>
+        <span class="user-role">Administrador</span>
+      </div>
+      <i data-lucide="chevrons-up-down" class="user-chevron"></i>
+    </div>
+  </aside>
+
+  <main class="app-main">
+    <div class="page-shell">
+
+      <header class="page-header">
+        <nav class="breadcrumb" aria-label="Navegação estrutural">
+          <span>Propostas</span>
+          <i data-lucide="chevron-right"></i>
+          <span class="crumb-current">Nova proposta</span>
+        </nav>
+        <div class="header-content">
+          <div>
+            <h1>Nova proposta comercial</h1>
+            <p>Preencha os dados do cliente, adicione os serviços e defina as condições para gerar uma proposta em PDF.</p>
+          </div>
+        </div>
+      </header>
+
+      <div class="workspace-grid">
+
+        <!-- ── FORM COLUMN ─────────────────────────────────────── -->
+        <div class="form-column" aria-label="Formulário da proposta">
+
+          <!-- Seção 1: Dados do cliente -->
+          <section class="form-card" style="--delay: 0ms">
+            <div class="section-head">
+              <div class="step-badge">1</div>
+              <h2>Dados do cliente</h2>
+            </div>
+            <div class="field-grid">
+              <label class="full">
+                <span>Empresa / razão social</span>
+                <input data-field="client.company" type="text" value="Almeida Consultoria" placeholder="Ex: Acme Corporation">
+              </label>
+              <label>
+                <span>Responsável pelo contato</span>
+                <input data-field="client.contact" type="text" value="Marina Almeida" placeholder="Nome do responsável">
+              </label>
+              <label>
+                <span>E-mail comercial</span>
+                <input data-field="client.email" type="email" value="marina@almeida.com" placeholder="contato@empresa.com">
+              </label>
+              <label>
+                <span>Telefone</span>
+                <input data-field="client.phone" type="tel" value="(85) 98888-1020" placeholder="(00) 00000-0000">
+              </label>
+              <label>
+                <span>CPF / CNPJ</span>
+                <input data-field="client.document" type="text" value="12.345.678/0001-90" placeholder="00.000.000/0000-00">
+              </label>
+            </div>
+          </section>
+
+          <!-- Seção 2: Proposta e serviços -->
+          <section class="form-card" style="--delay: 60ms">
+            <div class="section-head row">
+              <div class="section-head-inner">
+                <div class="step-badge">2</div>
+                <h2>Proposta e serviços</h2>
+              </div>
+              <button class="ghost-button" id="serviceSubmit" type="button">
+                <i data-lucide="plus"></i>
+                Adicionar serviço
+              </button>
+            </div>
+
+            <div class="field-grid proposal-details">
+              <label class="full">
+                <span>Título da proposta</span>
+                <input data-field="proposal.title" type="text" value="Automação administrativa comercial" placeholder="Ex: Automação de propostas comerciais">
+              </label>
+            </div>
+
+            <div class="service-editor">
+              <label>
+                <span>Nome do serviço</span>
+                <input data-service-input="name" type="text" placeholder="Ex: Criação de proposta automatizada">
+              </label>
+              <label>
+                <span>Descrição do serviço</span>
+                <input data-service-input="description" type="text" placeholder="Descreva a entrega deste serviço">
+              </label>
+              <div class="editor-metrics-row">
+                <label>
+                  <span>Quantidade</span>
+                  <input data-service-input="quantity" type="number" min="1" placeholder="1">
+                </label>
+                <label>
+                  <span>Valor unitário</span>
+                  <input data-service-input="unitValue" type="text" inputmode="decimal" placeholder="0,00">
+                </label>
+                <label>
+                  <span>Desconto</span>
+                  <input data-service-input="discount" type="text" inputmode="decimal" placeholder="0,00">
+                </label>
+              </div>
+            </div>
+
+            <div class="service-list" id="serviceList" hidden>
+              <article class="service-item">
+                <div class="service-info">
+                  <strong>Diagnóstico comercial</strong>
+                  <span>Mapeamento do processo atual</span>
+                </div>
+                <div class="service-right">
+                  <div class="service-metrics">
+                    <div class="metric-chip">
+                      <span class="chip-label">Qtd</span>
+                      <strong>1</strong>
+                    </div>
+                    <div class="metric-chip">
+                      <span class="chip-label">R$</span>
+                      <strong>1.200,00</strong>
+                    </div>
+                  </div>
+                  <div class="service-actions">
+                    <button class="action-btn edit" type="button" title="Editar serviço">
+                      <i data-lucide="pencil"></i>
+                    </button>
+                    <button class="action-btn delete" type="button" title="Remover serviço">
+                      <i data-lucide="trash-2"></i>
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article class="service-item">
+                <div class="service-info">
+                  <strong>Automação administrativa</strong>
+                  <span>Painel, cálculos e documento final</span>
+                </div>
+                <div class="service-right">
+                  <div class="service-metrics">
+                    <div class="metric-chip">
+                      <span class="chip-label">Qtd</span>
+                      <strong>1</strong>
+                    </div>
+                    <div class="metric-chip">
+                      <span class="chip-label">R$</span>
+                      <strong>3.150,00</strong>
+                    </div>
+                  </div>
+                  <div class="service-actions">
+                    <button class="action-btn edit" type="button" title="Editar serviço">
+                      <i data-lucide="pencil"></i>
+                    </button>
+                    <button class="action-btn delete" type="button" title="Remover serviço">
+                      <i data-lucide="trash-2"></i>
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article class="service-item">
+                <div class="service-info">
+                  <strong>Treinamento operacional</strong>
+                  <span>Entrega guiada para equipe</span>
+                </div>
+                <div class="service-right">
+                  <div class="service-metrics">
+                    <div class="metric-chip">
+                      <span class="chip-label">Qtd</span>
+                      <strong>2</strong>
+                    </div>
+                    <div class="metric-chip">
+                      <span class="chip-label">R$</span>
+                      <strong>3.400,00</strong>
+                    </div>
+                  </div>
+                  <div class="service-actions">
+                    <button class="action-btn edit" type="button" title="Editar serviço">
+                      <i data-lucide="pencil"></i>
+                    </button>
+                    <button class="action-btn delete" type="button" title="Remover serviço">
+                      <i data-lucide="trash-2"></i>
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- Seção 3: Condições comerciais -->
+          <section class="form-card" style="--delay: 120ms">
+            <div class="section-head">
+              <div class="step-badge">3</div>
+              <h2>Condições comerciais</h2>
+            </div>
+            <div class="field-grid">
+              <label>
+                <span>Forma de pagamento</span>
+                <select data-field="commercial.payment">
+                  <option>50% entrada, 50% entrega</option>
+                  <option>À vista</option>
+                  <option>Parcelado em 3x</option>
+                </select>
+              </label>
+              <label>
+                <span>Prazo de entrega</span>
+                <input data-field="commercial.deadline" type="text" value="20 dias úteis" placeholder="Ex: 20 dias úteis">
+              </label>
+              <label>
+                <span>Validade da proposta</span>
+                <select data-field="commercial.validity">
+                  <option>7 dias</option>
+                  <option selected>15 dias</option>
+                  <option>30 dias</option>
+                </select>
+              </label>
+              <label class="full">
+                <span>Observações finais</span>
+                <textarea data-field="commercial.notes" rows="3">Valores incluem configuração inicial, painel de conferência e modelo de proposta em PDF.</textarea>
+              </label>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- ── SIDE COLUMN ─────────────────────────────────────── -->
+        <aside class="side-column" aria-label="Conferência da proposta">
+
+          <section class="summary-card">
+            <p class="summary-eyebrow">Resumo da proposta</p>
+            <div class="summary-lines">
+              <div class="summary-row">
+                <span>Subtotal</span>
+                <strong id="summarySubtotal">R$ 0,00</strong>
+              </div>
+              <div class="summary-row">
+                <span>Desconto</span>
+                <strong id="summaryDiscount" class="danger">- R$ 0,00</strong>
+              </div>
+            </div>
+            <div class="summary-total">
+              <span>Total</span>
+              <strong id="summaryTotal">R$ 0,00</strong>
+            </div>
+            <button class="primary-button" id="pdfAction" type="button">
+              <i data-lucide="file-down"></i>
+              Gerar PDF
+            </button>
+            <button class="secondary-button" id="saveDraft" type="button">Salvar rascunho</button>
+            <button class="clear-draft-button" id="clearDraft" type="button">
+              <i data-lucide="trash-2"></i>
+              Limpar proposta
+            </button>
+          </section>
+
+          <section class="preview-card">
+            <p class="panel-label">Prévia do documento</p>
+            <div class="document-preview-shell">
+              <article class="proposal-document" id="proposalDocumentPreview" aria-label="Prévia A4 da proposta"></article>
+            </div>
+          </section>
+
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div class="confirm-modal" id="clearProposalModal" aria-hidden="true">
+    <div class="confirm-modal__backdrop" data-modal-close></div>
+    <section class="confirm-modal__panel" role="dialog" aria-modal="true" aria-labelledby="clearProposalTitle" aria-describedby="clearProposalDescription">
+      <div class="confirm-modal__icon">
+        <i data-lucide="trash-2"></i>
+      </div>
+      <div class="confirm-modal__content">
+        <h2 id="clearProposalTitle">Limpar proposta?</h2>
+        <p id="clearProposalDescription">Os dados preenchidos, serviços adicionados e o rascunho salvo serão removidos desta proposta.</p>
+      </div>
+      <div class="confirm-modal__actions">
+        <button class="modal-button ghost" id="cancelClearProposal" type="button">Cancelar</button>
+        <button class="modal-button danger" id="confirmClearProposal" type="button">Limpar proposta</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="confirm-modal" id="draftRequirementModal" aria-hidden="true">
+    <div class="confirm-modal__backdrop" data-modal-close></div>
+    <section class="confirm-modal__panel" role="dialog" aria-modal="true" aria-labelledby="draftRequirementTitle" aria-describedby="draftRequirementDescription">
+      <div class="confirm-modal__icon info">
+        <i data-lucide="list-plus"></i>
+      </div>
+      <div class="confirm-modal__content">
+        <h2 id="draftRequirementTitle">Adicione um serviço</h2>
+        <p id="draftRequirementDescription">Para salvar um rascunho, inclua pelo menos um serviço na proposta. Assim o documento terá escopo, valor e resumo financeiro.</p>
+      </div>
+      <div class="confirm-modal__actions single">
+        <button class="modal-button primary" id="closeDraftRequirement" type="button">Entendi</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
